@@ -1,0 +1,27 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { RaceGame } from "@/components/RaceGame";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "동물 카레이싱 — 아이템 먹고 1등으로 달려요" },
+      {
+        name: "description",
+        content:
+          "호랑이, 토끼, 강아지, 얼룩말, 참새 중 하나를 골라 달리는 카레이싱 게임. 아이템으로 속도와 점수를 모으고 합계 1등에 도전하세요.",
+      },
+      { property: "og:title", content: "동물 카레이싱" },
+      {
+        property: "og:description",
+        content: "아이템으로 속도와 점수를 모으고, 결승선 1등 보너스 10점까지 노려 보세요.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return <RaceGame />;
+}
